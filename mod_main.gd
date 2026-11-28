@@ -27,3 +27,4 @@ func add_dream_translation(flag: AtlasTexture, translation: OptimizedTranslation
 	dream_translator.flags.push_back(flag)
 	
 	print(LOG_NAME, "translation ", translation.locale, " loaded successfully.")
+	dream_translator.apply_config()

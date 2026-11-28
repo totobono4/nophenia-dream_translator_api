@@ -27,9 +27,14 @@ func on_node_added(node: Node):
 			option_language.connect("pressed", _on_option_language_pressed)
 
 func _on_apply_config() -> void:
+	apply_config()
+
+func apply_config() -> void:
 	match config.language:
 		0, 1, 2, 3: return
-		_: TranslationServer.set_locale(locales[config.language - 4])
+		_:
+			if config.language - 4 < translation_count:
+				TranslationServer.set_locale(locales[config.language - 4])
 
 func _on_option_language_pressed() -> void :
 	config.language = (config.language + 1) % (4 + translation_count)
